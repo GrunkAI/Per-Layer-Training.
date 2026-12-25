@@ -4,26 +4,28 @@ An experimental C# / ILGPU next-character model using per-input nearest-key slot
 
 ## Source
 
-The current source project is in [NeuronBP/](NeuronBP/). The original [source archive](Per-Layer-Training.zip) is retained for reference.
+The original C# project is currently stored inside [Per-Layer-Training.zip](Per-Layer-Training.zip), under the `NeuronBP/` directory. The archive contains the source, project file, run script, README, and historical run log.
 
 ## Build
 
-Requires the .NET 10 SDK:
+Requires the .NET 10 SDK. Extract the archive, then run:
 
 ```sh
+unzip -q Per-Layer-Training.zip -d .
 dotnet restore NeuronBP/NeuronBP.csproj
-dotnet build NeuronBP/NeuronBP.csproj -c Release
+dotnet build NeuronBP/NeuronBP.csproj -c Release --no-restore
 ```
 
 ## Run
 
-The program requires a CUDA-capable NVIDIA GPU and a plain-text corpus. Place `corpus.txt` beside the executable (or pass `corpus=path/to/file.txt`):
+The program requires a CUDA-capable NVIDIA GPU and a plain-text corpus. Put `corpus.txt` in `NeuronBP/` (or pass `corpus=path/to/file.txt`):
 
 ```sh
-dotnet NeuronBP/bin/Release/net10.0/NeuronBP.dll mode=stage slots=8
+cd NeuronBP
+dotnet run -c Release -- mode=stage slots=8
 ```
 
-Use `slots=1` as the dense/single-slot comparison. The included run log is a historical experiment, not a reproducible benchmark: its corpus is not included.
+Use `slots=1` as the single-slot comparison. The included run log is a historical experiment, not a reproducible benchmark: its corpus is not included.
 
 ## Training modes
 
@@ -36,4 +38,4 @@ The included log reports lower final validation loss for `slots=1` than `slots=8
 
 ## CI scope
 
-GitHub Actions restores and compiles the project. It does not run training or the GPU gradient check because hosted runners do not provide the required NVIDIA CUDA environment or the experiment's corpus.
+GitHub Actions extracts the archive, restores, and compiles the project. It does not run training or the GPU gradient check because hosted runners do not provide the required NVIDIA CUDA environment or the experiment's corpus.
