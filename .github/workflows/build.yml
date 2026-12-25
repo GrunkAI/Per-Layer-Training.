@@ -1,0 +1,22 @@
+name: Build
+
+on:
+  push:
+    branches: ["main", "review/**"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Extract source archive
+        run: unzip -q Per-Layer-Training.zip -d .
+      - name: Restore
+        run: dotnet restore NeuronBP/NeuronBP.csproj
+      - name: Build
+        run: dotnet build NeuronBP/NeuronBP.csproj --configuration Release --no-restore
